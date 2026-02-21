@@ -12,8 +12,6 @@ Gem::Specification.new do |s|
   s.summary     = %q{biggs is a small ruby gem/rails plugin for formatting postal addresses from over 60 countries.}
   s.description = %q{biggs is a small ruby gem/rails plugin for formatting postal addresses from over 60 countries.}
 
-  s.rubyforge_project = "biggs"
-
   s.files         = `git ls-files`.split("\n")
   s.test_files    = `git ls-files -- {test,spec,features}/*`.split("\n")
   s.executables   = `git ls-files -- bin/*`.split("\n").map{ |f| File.basename(f) }
@@ -23,6 +21,5 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rake'
   s.add_development_dependency 'rspec',       '>= 3.0'
   s.add_development_dependency 'rspec-its'
-  s.add_development_dependency 'sqlite3',     '>= 1.3.5'
 end
 

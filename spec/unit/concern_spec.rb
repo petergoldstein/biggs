@@ -82,15 +82,15 @@ end
 describe "Extended Class" do
 
   it "should include Biggs::Concern" do
-    FooBar.included_modules.should be_include(Biggs::Concern)
+    expect(FooBar.included_modules).to include(Biggs::Concern)
   end
 
   it "should set class value biggs_config" do
-    FooBar.class_eval("biggs_config").should be_is_a(Hash)
+    expect(FooBar.class_eval("biggs_config")).to be_a(Hash)
   end
 
   it "should respond to biggs" do
-    FooBar.should be_respond_to(:biggs)
+    expect(FooBar).to respond_to(:biggs)
   end
 end
 
@@ -98,62 +98,62 @@ describe "Extended Class Instance" do
 
   describe "Empty" do
     it "should not have postal_address method" do
-      FooBarEmpty.new.should_not be_respond_to(:postal_address)
+      expect(FooBarEmpty.new).not_to respond_to(:postal_address)
     end
   end
 
   describe "Standard" do
     it "should have postal_address method" do
-      FooBar.new.should be_respond_to(:postal_address)
+      expect(FooBar.new).to respond_to(:postal_address)
     end
 
     it "should return postal_address on postal_address" do
-      FooBar.new.postal_address.should eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
+      expect(FooBar.new.postal_address).to eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
     end
   end
 
   describe "Customized Fields" do
     it "should return address from custom fields on postal_address" do
-      FooBarCustomFields.new.postal_address.should eql("RECIPIENT\nSTREET\nZIP Hamburg\nGermany")
+      expect(FooBarCustomFields.new.postal_address).to eql("RECIPIENT\nSTREET\nZIP Hamburg\nGermany")
     end
   end
 
   describe "Customized Blank DE Country" do
     it "should return address wo country on postal_address" do
-      FooBarCustomBlankDECountry.new.postal_address.should eql("RECIPIENT\nSTREET\nZIP CITY")
+      expect(FooBarCustomBlankDECountry.new.postal_address).to eql("RECIPIENT\nSTREET\nZIP CITY")
     end
   end
 
   describe "Customized Method name" do
     it "should have my_postal_address_method" do
-      FooBarCustomMethod.new.should be_respond_to(:my_postal_address_method)
+      expect(FooBarCustomMethod.new).to respond_to(:my_postal_address_method)
     end
 
     it "should return formatted address on my_postal_address_method" do
-      FooBarCustomMethod.new.my_postal_address_method.should eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
+      expect(FooBarCustomMethod.new.my_postal_address_method).to eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
     end
   end
 
   describe "Customized Proc as Param" do
     it "should return formatted address for unknown-country DEXX" do
-      FooBarCustomProc.new.postal_address.should eql("RECIPIENT\nSTREET\nCITY state ZIP\ndexx")
+      expect(FooBarCustomProc.new.postal_address).to eql("RECIPIENT\nSTREET\nCITY state ZIP\ndexx")
     end
   end
 
   describe "Customized array of symbols" do
     it "should return formatted address with two lines for street" do
-      FooBarCustomArray.new.postal_address.should eql("RECIPIENT\nAddress line 1\nAddress line 2\nCITY STATE ZIP\nUnited States of America")
+      expect(FooBarCustomArray.new.postal_address).to eql("RECIPIENT\nAddress line 1\nAddress line 2\nCITY STATE ZIP\nUnited States of America")
     end
   end
 
   describe "Multiple" do
 
     it "should return postal_address on postal_address_one" do
-      FooBarMultiple.new.postal_address_one.should eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
+      expect(FooBarMultiple.new.postal_address_one).to eql("RECIPIENT\nSTREET\nCITY STATE ZIP\nUnited States of America")
     end
 
     it "should return postal_address with alt country on postal_address_two" do
-      FooBarMultiple.new.postal_address_two.should eql("STREET\nCITY STATE ZIP")
+      expect(FooBarMultiple.new.postal_address_two).to eql("STREET\nCITY STATE ZIP")
     end
   end
 
